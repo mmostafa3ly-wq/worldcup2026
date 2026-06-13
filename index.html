@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كأس العالم 2026 - الجدول الكامل</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --card: #1a2235;
+    --border: #2a3550;
+    --accent: #f59e0b;
+    --accent2: #10b981;
+    --red: #ef4444;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --group-a: #3b82f6; --group-b: #8b5cf6; --group-c: #ec4899;
+    --group-d: #f97316; --group-e: #14b8a6; --group-f: #a855f7;
+    --group-g: #ef4444; --group-h: #22c55e; --group-i: #06b6d4;
+    --group-j: #f59e0b; --group-k: #84cc16; --group-l: #f43f5e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #1a1040 50%, #0a0e1a 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 30px rgba(245,158,11,0.2);
+  }
+
+  header h1 { font-size: 1.8rem; font-weight: 900; color: var(--accent); letter-spacing: 1px; }
+  header p { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+  .stats-bar {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    padding: 14px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat { text-align: center; }
+  .stat-val { font-size: 1.4rem; font-weight: 900; color: var(--accent); }
+  .stat-lbl { font-size: 0.72rem; color: var(--muted); }
+
+  .tabs {
+    display: flex; overflow-x: auto; gap: 6px; padding: 14px 16px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0; padding: 7px 16px; border-radius: 20px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--muted); font-family: 'Cairo', sans-serif;
+    font-size: 0.82rem; cursor: pointer; transition: all 0.2s;
+  }
+  .tab.active { background: var(--accent); color: #000; font-weight: 700; border-color: var(--accent); }
+
+  .container { padding: 16px; max-width: 900px; margin: 0 auto; }
+
+  .day-section { margin-bottom: 24px; }
+  .day-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; background: var(--card);
+    border-radius: 10px 10px 0 0; border: 1px solid var(--border);
+    border-bottom: 2px solid var(--accent);
+  }
+  .day-header h2 { font-size: 0.95rem; font-weight: 700; color: var(--accent); }
+  .day-date { font-size: 0.78rem; color: var(--muted); margin-right: auto; }
+
+  .match-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-top: none; padding: 14px 16px;
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; gap: 10px;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .match-card:last-child { border-radius: 0 0 10px 10px; }
+  .match-card:hover { background: #1e2d45; }
+  .match-card.completed { border-right: 3px solid var(--accent2); }
+
+  .group-badge {
+    position: absolute; top: 8px; right: 10px;
+    font-size: 0.65rem; font-weight: 700; padding: 2px 7px;
+    border-radius: 10px; letter-spacing: 0.5px;
+  }
+
+  .team { display: flex; align-items: center; gap: 8px; }
+  .team.away { flex-direction: row-reverse; }
+  .team-flag { font-size: 1.6rem; line-height: 1; }
+  .team-name { font-size: 0.88rem; font-weight: 700; }
+  .team.away .team-name { text-align: left; }
+
+  .score-box { text-align: center; min-width: 110px; }
+  .score-display {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .score-input {
+    width: 38px; height: 38px; text-align: center;
+    background: var(--surface); border: 2px solid var(--border);
+    border-radius: 8px; color: var(--text); font-size: 1.1rem;
+    font-family: 'Cairo', sans-serif; font-weight: 700;
+    transition: border-color 0.2s; -moz-appearance: textfield;
+  }
+  .score-input::-webkit-outer-spin-button,
+  .score-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .score-input:focus { outline: none; border-color: var(--accent); background: #1e2d45; }
+  .score-sep { font-size: 1.2rem; font-weight: 900; color: var(--muted); }
+
+  .match-time { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+  .match-venue { font-size: 0.68rem; color: var(--border); margin-top: 2px; }
+
+  .winner-home .team.home .team-name { color: var(--accent2); }
+  .winner-away .team.away .team-name { color: var(--accent2); }
+  .draw .team-name { color: var(--accent); }
+
+  .save-btn {
+    display: block; width: calc(100% - 32px); margin: 6px 16px 16px;
+    padding: 12px; background: var(--accent); color: #000;
+    border: none; border-radius: 10px; font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem; font-weight: 700; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .save-btn:hover { background: #d97706; transform: translateY(-1px); }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--accent2); color: #000; padding: 10px 24px;
+    border-radius: 20px; font-weight: 700; font-size: 0.9rem;
+    opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 999;
+  }
+  .toast.show { opacity: 1; }
+
+  .ko-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .ko-match { font-size: 0.85rem; color: var(--muted); }
+  .ko-time { font-size: 0.78rem; color: var(--accent); font-weight: 700; }
+
+  .groups-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .group-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .group-title { padding: 8px 14px; font-weight: 700; font-size: 0.85rem; }
+  .group-team { display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-top: 1px solid var(--border); font-size: 0.82rem; }
+  .group-team span:last-child { margin-right: auto; color: var(--muted); font-size: 0.72rem; }
+
+  .hidden { display: none; }
+
+  @media (max-width: 500px) {
+    .team-name { font-size: 0.78rem; }
+    .score-input { width: 32px; height: 32px; font-size: 0.95rem; }
+    .match-card { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚽ كأس العالم 2026</h1>
+  <p>أمريكا • كندا • المكسيك | التوقيت المصري</p>
+</header>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-val" id="total-matches">104</div><div class="stat-lbl">مباراة</div></div>
+  <div class="stat"><div class="stat-val" id="played-count">0</div><div class="stat-lbl">لُعبت</div></div>
+  <div class="stat"><div class="stat-val" id="goals-count">0</div><div class="stat-lbl">هدف</div></div>
+  <div class="stat"><div class="stat-val">48</div><div class="stat-lbl">منتخب</div></div>
+  <div class="stat"><div class="stat-val">19 يوليو</div><div class="stat-lbl">النهائي</div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('group')">دور المجموعات</button>
+  <button class="tab" onclick="showTab('groups-view')">المجموعات</button>
+  <button class="tab" onclick="showTab('r32')">دور الـ32</button>
+  <button class="tab" onclick="showTab('r16')">دور الـ16</button>
+  <button class="tab" onclick="showTab('qf')">ربع النهائي</button>
+  <button class="tab" onclick="showTab('sf')">نصف النهائي</button>
+  <button class="tab" onclick="showTab('final')">النهائي</button>
+</div>
+
+<div class="container">
+
+<!-- GROUP STAGE -->
+<div id="tab-group">
+
+<div id="matches-container"></div>
+<button class="save-btn" onclick="saveAllScores()">💾 حفظ كل النتائج</button>
+
+</div>
+
+<!-- GROUPS VIEW -->
+<div id="tab-groups-view" class="hidden">
+  <div class="groups-grid" id="groups-grid"></div>
+</div>
+
+<!-- ROUND OF 32 -->
+<div id="tab-r32" class="hidden"></div>
+
+<!-- ROUND OF 16 -->
+<div id="tab-r16" class="hidden"></div>
+
+<!-- QF -->
+<div id="tab-qf" class="hidden"></div>
+
+<!-- SF -->
+<div id="tab-sf" class="hidden"></div>
+
+<!-- FINAL -->
+<div id="tab-final" class="hidden"></div>
+
+</div>
+
+<div class="toast" id="toast">✅ تم حفظ النتائج!</div>
+
+<script>
+// ET to Egypt time: Egypt = ET + 7
+function etToEgypt(timeET) {
+  const match = timeET.match(/(\d+):(\d+)\s*(AM|PM)/i);
+  if (!match) return timeET;
+  let h = parseInt(match[1]);
+  const m = match[2];
+  const ampm = match[3].toUpperCase();
+  if (ampm === 'PM' && h !== 12) h += 12;
+  if (ampm === 'AM' && h === 12) h = 0;
+  h = (h + 7) % 24;
+  const newAmpm = h >= 12 ? 'م' : 'ص';
+  const displayH = h % 12 || 12;
+  return `${displayH}:${m} ${newAmpm}`;
+}
+
+const FLAGS = {
+  'Mexico': '🇲🇽', 'South Africa': '🇿🇦', 'South Korea': '🇰🇷', 'Czechia': '🇨🇿',
+  'Canada': '🇨🇦', 'Bosnia and Herzegovina': '🇧🇦', 'Bosnia & Herzegovina': '🇧🇦',
+  'USA': '🇺🇸', 'Paraguay': '🇵🇾', 'Qatar': '🇶🇦', 'Switzerland': '🇨🇭',
+  'Brazil': '🇧🇷', 'Morocco': '🇲🇦', 'Haiti': '🇭🇹', 'Scotland': '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+  'Australia': '🇦🇺', 'Türkiye': '🇹🇷', 'Germany': '🇩🇪', 'Curaçao': '🇨🇼',
+  'Netherlands': '🇳🇱', 'Japan': '🇯🇵', 'Ivory Coast': '🇨🇮', 'Ecuador': '🇪🇨',
+  'Sweden': '🇸🇪', 'Tunisia': '🇹🇳', 'Spain': '🇪🇸', 'Cape Verde': '🇨🇻',
+  'Belgium': '🇧🇪', 'Egypt': '🇪🇬', 'Saudi Arabia': '🇸🇦', 'Uruguay': '🇺🇾',
+  'Iran': '🇮🇷', 'New Zealand': '🇳🇿', 'France': '🇫🇷', 'Senegal': '🇸🇳',
+  'Iraq': '🇮🇶', 'Norway': '🇳🇴', 'Argentina': '🇦🇷', 'Algeria': '🇩🇿',
+  'Austria': '🇦🇹', 'Jordan': '🇯🇴', 'Portugal': '🇵🇹', 'DR Congo': '🇨🇩',
+  'England': '🏴󠁧󠁢󠁥󠁮󠁧󠁿', 'Croatia': '🇭🇷', 'Ghana': '🇬🇭', 'Panama': '🇵🇦',
+  'Uzbekistan': '🇺🇿', 'Colombia': '🇨🇴',
+};
+
+const GROUP_COLORS = {
+  A:'#3b82f6', B:'#8b5cf6', C:'#ec4899', D:'#f97316',
+  E:'#14b8a6', F:'#a855f7', G:'#ef4444', H:'#22c55e',
+  I:'#06b6d4', J:'#f59e0b', K:'#84cc16', L:'#f43f5e'
+};
+
+const GROUPS = {
+  A: ['Mexico','South Korea','South Africa','Czechia'],
+  B: ['Canada','Switzerland','Qatar','Bosnia and Herzegovina'],
+  C: ['Brazil','Morocco','Scotland','Haiti'],
+  D: ['USA','Australia','Paraguay','Türkiye'],
+  E: ['Germany','Ecuador','Ivory Coast','Curaçao'],
+  F: ['Netherlands','Japan','Tunisia','Sweden'],
+  G: ['Belgium','Iran','Egypt','New Zealand'],
+  H: ['Spain','Cape Verde','Saudi Arabia','Uruguay'],
+  I: ['France','Senegal','Iraq','Norway'],
+  J: ['Argentina','Algeria','Austria','Jordan'],
+  K: ['Portugal','DR Congo','Uzbekistan','Colombia'],
+  L: ['England','Croatia','Ghana','Panama'],
+};
+
+const DAYS = [
+  {
+    day: 'الخميس 11 يونيو', completed: true,
+    matches: [
+      { id:'m1', group:'A', home:'Mexico', away:'South Africa', timeET:'3:00 PM', venue:'ملعب أزتيكا، مكسيكو سيتي', result: [2,0] },
+      { id:'m2', group:'A', home:'South Korea', away:'Czechia', timeET:'9:00 PM', venue:'ملعب أكرون، ثاباتوبان', result: [2,1] },
+    ]
+  },
+  {
+    day: 'الجمعة 12 يونيو', completed: true,
+    matches: [
+      { id:'m3', group:'B', home:'Canada', away:'Bosnia and Herzegovina', timeET:'12:00 PM', venue:'ملعب تورنتو، كندا', result: [1,1] },
+      { id:'m4', group:'D', home:'USA', away:'Paraguay', timeET:'3:00 PM', venue:'ملعب لوس أنجلوس، كاليفورنيا', result: [4,1] },
+    ]
+  },
+  {
+    day: 'السبت 13 يونيو',
+    matches: [
+      { id:'m5', group:'B', home:'Qatar', away:'Switzerland', timeET:'3:00 PM', venue:'ملعب ليفايس، سانتا كلارا' },
+      { id:'m6', group:'C', home:'Brazil', away:'Morocco', timeET:'6:00 PM', venue:'ملعب ميتلايف، نيوجيرسي' },
+      { id:'m7', group:'C', home:'Haiti', away:'Scotland', timeET:'9:00 PM', venue:'ملعب جيليت، فوكسبورو' },
+    ]
+  },
+  {
+    day: 'الأحد 14 يونيو',
+    matches: [
+      { id:'m8', group:'D', home:'Australia', away:'Türkiye', timeET:'12:00 AM', venue:'ملعب BC بليس، فانكوفر' },
+      { id:'m9', group:'E', home:'Germany', away:'Curaçao', timeET:'1:00 PM', venue:'ملعب NRG، هيوستن' },
+      { id:'m10', group:'F', home:'Netherlands', away:'Japan', timeET:'4:00 PM', venue:'ملعب AT&T، أرلينجتون' },
+      { id:'m11', group:'E', home:'Ivory Coast', away:'Ecuador', timeET:'7:00 PM', venue:'ملعب لينكولن فينانشال، فيلادلفيا' },
+      { id:'m12', group:'F', home:'Sweden', away:'Tunisia', timeET:'10:00 PM', venue:'ملعب BBVA، مونتيري' },
+    ]
+  },
+  {
+    day: 'الإثنين 15 يونيو',
+    matches: [
+      { id:'m13', group:'H', home:'Spain', away:'Cape Verde', timeET:'12:00 PM', venue:'ملعب مرسيدس بنز، أتلانتا' },
+      { id:'m14', group:'G', home:'Belgium', away:'Egypt', timeET:'3:00 PM', venue:'ملعب لومن فيلد، سياتل' },
+      { id:'m15', group:'H', home:'Saudi Arabia', away:'Uruguay', timeET:'6:00 PM', venue:'ملعب هارد روك، ميامي' },
+      { id:'m16', group:'G', home:'Iran', away:'New Zealand', timeET:'9:00 PM', venue:'ملعب سوفي، إنجلوود' },
+    ]
+  },
+  {
+    day: 'الثلاثاء 16 يونيو',
+    matches: [
+      { id:'m17', group:'I', home:'France', away:'Senegal', timeET:'3:00 PM', venue:'ملعب ميتلايف، نيوجيرسي' },
+      { id:'m18', group:'I', home:'Iraq', away:'Norway', timeET:'6:00 PM', venue:'ملعب جيليت، فوكسبورو' },
+      { id:'m19', group:'J', home:'Argentina', away:'Algeria', timeET:'9:00 PM', venue:'ملعب أروهيد، كانساس سيتي' },
+    ]
+  },
+  {
+    day: 'الأربعاء 17 يونيو',
+    matches: [
+      { id:'m20', group:'J', home:'Austria', away:'Jordan', timeET:'12:00 AM', venue:'ملعب ليفايس، سانتا كلارا' },
+      { id:'m21', group:'K', home:'Portugal', away:'DR Congo', timeET:'1:00 PM', venue:'ملعب NRG، هيوستن' },
+      { id:'m22', group:'L', home:'England', away:'Croatia', timeET:'4:00 PM', venue:'ملعب AT&T، أرلينجتون' },
+      { id:'m23', group:'L', home:'Ghana', away:'Panama', timeET:'7:00 PM', venue:'ملعب BMO، تورنتو' },
+      { id:'m24', group:'K', home:'Uzbekistan', away:'Colombia', timeET:'10:00 PM', venue:'ملعب أزتيكا، مكسيكو سيتي' },
+    ]
+  },
+  {
+    day: 'الخميس 18 يونيو',
+    matches: [
+      { id:'m25', group:'A', home:'Czechia', away:'South Africa', timeET:'12:00 PM', venue:'ملعب مرسيدس بنز، أتلانتا' },
+      { id:'m26', group:'B', home:'Switzerland', away:'Bosnia & Herzegovina', timeET:'3:00 PM', venue:'ملعب سوفي، إنجلوود' },
+      { id:'m27', group:'B', home:'Canada', away:'Qatar', timeET:'6:00 PM', venue:'ملعب BC بليس، فانكوفر' },
+      { id:'m28', group:'A', home:'Mexico', away:'South Korea', timeET:'9:00 PM', venue:'ملعب أكرون، ثاباتوبان' },
+    ]
+  },
+  {
+    day: 'الجمعة 19 يونيو',
+    matches: [
+      { id:'m29', group:'D', home:'USA', away:'Australia', timeET:'3:00 PM', venue:'ملعب لومن فيلد، سياتل' },
+      { id:'m30', group:'C', home:'Scotland', away:'Morocco', timeET:'6:00 PM', venue:'ملعب جيليت، فوكسبورو' },
+      { id:'m31', group:'C', home:'Brazil', away:'Haiti', timeET:'8:30 PM', venue:'ملعب لينكولن فينانشال، فيلادلفيا' },
+      { id:'m32', group:'D', home:'Türkiye', away:'Paraguay', timeET:'11:00 PM', venue:'ملعب ليفايس، سانتا كلارا' },
+    ]
+  },
+  {
+    day: 'السبت 20 يونيو',
+    matches: [
+      { id:'m33', group:'F', home:'Netherlands', away:'Sweden', timeET:'1:00 PM', venue:'ملعب NRG، هيوستن' },
+      { id:'m34', group:'E', home:'Germany', away:'Ivory Coast', timeET:'4:00 PM', venue:'ملعب BMO، تورنتو' },
+      { id:'m35', group:'E', home:'Ecuador', away:'Curaçao', timeET:'8:00 PM', venue:'ملعب أروهيد، كانساس سيتي' },
+    ]
+  },
+  {
+    day: 'الأحد 21 يونيو',
+    matches: [
+      { id:'m36', group:'F', home:'Tunisia', away:'Japan', timeET:'12:00 AM', venue:'ملعب BBVA، مونتيري' },
+      { id:'m37', group:'H', home:'Spain', away:'Saudi Arabia', timeET:'12:00 PM', venue:'ملعب مرسيدس بنز، أتلانتا' },
+      { id:'m38', group:'G', home:'Belgium', away:'Iran', timeET:'3:00 PM', venue:'ملعب سوفي، إنجلوود' },
+      { id:'m39', group:'H', home:'Uruguay', away:'Cape Verde', timeET:'6:00 PM', venue:'ملعب هارد روك، ميامي' },
+      { id:'m40', group:'G', home:'New Zealand', away:'Egypt', timeET:'9:00 PM', venue:'ملعب BC بليس، فانكوفر' },
+    ]
+  },
+  {
+    day: 'الإثنين 22 يونيو',
+    matches: [
+      { id:'m41', group:'J', home:'Argentina', away:'Austria', timeET:'1:00 PM', venue:'ملعب AT&T، أرلينجتون' },
+      { id:'m42', group:'I', home:'France', away:'Iraq', timeET:'5:00 PM', venue:'ملعب لينكولن فينانشال، فيلادلفيا' },
+      { id:'m43', group:'I', home:'Norway', away:'Senegal', timeET:'8:00 PM', venue:'ملعب ميتلايف، نيوجيرسي' },
+      { id:'m44', group:'J', home:'Jordan', away:'Algeria', timeET:'11:00 PM', venue:'ملعب ليفايس، سانتا كلارا' },
+    ]
+  },
+  {
+    day: 'الثلاثاء 23 يونيو',
+    matches: [
+      { id:'m45', group:'K', home:'Portugal', away:'Uzbekistan', timeET:'1:00 PM', venue:'ملعب NRG، هيوستن' },
+      { id:'m46', group:'L', home:'England', away:'Ghana', timeET:'4:00 PM', venue:'ملعب جيليت، فوكسبورو' },
+      { id:'m47', group:'L', home:'Panama', away:'Croatia', timeET:'7:00 PM', venue:'ملعب BMO، تورنتو' },
+      { id:'m48', group:'K', home:'Colombia', away:'DR Congo', timeET:'10:00 PM', venue:'ملعب أكرون، ثاباتوبان' },
+    ]
+  },
+  {
+    day: 'الأربعاء 24 يونيو - الجولة الأخيرة',
+    matches: [
+      { id:'m49', group:'B', home:'Switzerland', away:'Canada', timeET:'3:00 PM', venue:'ملعب BC بليس، فانكوفر' },
+      { id:'m50', group:'B', home:'Bosnia & Herzegovina', away:'Qatar', timeET:'3:00 PM', venue:'ملعب لومن فيلد، سياتل' },
+      { id:'m51', group:'C', home:'Scotland', away:'Brazil', timeET:'6:00 PM', venue:'ملعب هارد روك، ميامي' },
+      { id:'m52', group:'C', home:'Morocco', away:'Haiti', timeET:'6:00 PM', venue:'ملعب مرسيدس بنز، أتلانتا' },
+      { id:'m53', group:'A', home:'Czechia', away:'Mexico', timeET:'9:00 PM', venue:'ملعب أزتيكا، مكسيكو سيتي' },
+      { id:'m54', group:'A', home:'South Africa', away:'South Korea', timeET:'9:00 PM', venue:'ملعب BBVA، مونتيري' },
+    ]
+  },
+  {
+    day: 'الخميس 25 يونيو - الجولة الأخيرة',
+    matches: [
+      { id:'m55', group:'E', home:'Curaçao', away:'Ivory Coast', timeET:'4:00 PM', venue:'ملعب لينكولن فينانشال، فيلادلفيا' },
+      { id:'m56', group:'E', home:'Ecuador', away:'Germany', timeET:'4:00 PM', venue:'ملعب ميتلايف، نيوجيرسي' },
+      { id:'m57', group:'F', home:'Japan', away:'Sweden', timeET:'7:00 PM', venue:'ملعب AT&T، أرلينجتون' },
+      { id:'m58', group:'F', home:'Tunisia', away:'Netherlands', timeET:'7:00 PM', venue:'ملعب أروهيد، كانساس سيتي' },
+      { id:'m59', group:'D', home:'Türkiye', away:'USA', timeET:'10:00 PM', venue:'ملعب سوفي، إنجلوود' },
+      { id:'m60', group:'D', home:'Paraguay', away:'Australia', timeET:'10:00 PM', venue:'ملعب ليفايس، سانتا كلارا' },
+    ]
+  },
+  {
+    day: 'الجمعة 26 يونيو - الجولة الأخيرة',
+    matches: [
+      { id:'m61', group:'I', home:'Norway', away:'France', timeET:'3:00 PM', venue:'ملعب جيليت، فوكسبورو' },
+      { id:'m62', group:'I', home:'Senegal', away:'Iraq', timeET:'3:00 PM', venue:'ملعب BMO، تورنتو' },
+      { id:'m63', group:'H', home:'Cape Verde', away:'Saudi Arabia', timeET:'8:00 PM', venue:'ملعب NRG، هيوستن' },
+      { id:'m64', group:'H', home:'Uruguay', away:'Spain', timeET:'8:00 PM', venue:'ملعب أكرون، ثاباتوبان' },
+      { id:'m65', group:'G', home:'Egypt', away:'Iran', timeET:'11:00 PM', venue:'ملعب لومن فيلد، سياتل' },
+      { id:'m66', group:'G', home:'New Zealand', away:'Belgium', timeET:'11:00 PM', venue:'ملعب BC بليس، فانكوفر' },
+    ]
+  },
+  {
+    day: 'السبت 27 يونيو - الجولة الأخيرة',
+    matches: [
+      { id:'m67', group:'L', home:'Panama', away:'England', timeET:'5:00 PM', venue:'ملعب ميتلايف، نيوجيرسي' },
+      { id:'m68', group:'L', home:'Croatia', away:'Ghana', timeET:'5:00 PM', venue:'ملعب لينكولن فينانشال، فيلادلفيا' },
+      { id:'m69', group:'K', home:'Colombia', away:'Portugal', timeET:'7:30 PM', venue:'ملعب هارد روك، ميامي' },
+      { id:'m70', group:'K', home:'DR Congo', away:'Uzbekistan', timeET:'7:30 PM', venue:'ملعب مرسيدس بنز، أتلانتا' },
+      { id:'m71', group:'J', home:'Algeria', away:'Austria', timeET:'10:00 PM', venue:'ملعب أروهيد، كانساس سيتي' },
+      { id:'m72', group:'J', home:'Jordan', away:'Argentina', timeET:'10:00 PM', venue:'ملعب AT&T، أرلينجتون' },
+    ]
+  },
+];
+
+const KO_ROUNDS = {
+  r32: {
+    title: 'دور الـ 32',
+    subtitle: '28 يونيو - 3 يوليو',
+    matches: [
+      { id:'r32m1', label:'وصيف أ vs وصيف ب', timeET:'3:00 PM', dateEG:'الأحد 28 يونيو' },
+      { id:'r32m2', label:'صدارة ج vs وصيف و', timeET:'1:00 PM', dateEG:'الإثنين 29 يونيو' },
+      { id:'r32m3', label:'صدارة هـ vs أفضل ثالث', timeET:'4:30 PM', dateEG:'الإثنين 29 يونيو' },
+      { id:'r32m4', label:'صدارة و vs وصيف ج', timeET:'9:00 PM', dateEG:'الإثنين 29 يونيو' },
+      { id:'r32m5', label:'وصيف هـ vs وصيف ط', timeET:'1:00 PM', dateEG:'الثلاثاء 30 يونيو' },
+      { id:'r32m6', label:'صدارة ط vs أفضل ثالث', timeET:'5:00 PM', dateEG:'الثلاثاء 30 يونيو' },
+      { id:'r32m7', label:'صدارة أ vs أفضل ثالث', timeET:'9:00 PM', dateEG:'الثلاثاء 30 يونيو' },
+      { id:'r32m8', label:'صدارة ل vs أفضل ثالث', timeET:'12:00 PM', dateEG:'الأربعاء 1 يوليو' },
+      { id:'r32m9', label:'صدارة ز vs أفضل ثالث', timeET:'4:00 PM', dateEG:'الأربعاء 1 يوليو' },
+      { id:'r32m10', label:'صدارة د vs أفضل ثالث', timeET:'8:00 PM', dateEG:'الأربعاء 1 يوليو' },
+      { id:'r32m11', label:'صدارة ح vs وصيف ي', timeET:'3:00 PM', dateEG:'الخميس 2 يوليو' },
+      { id:'r32m12', label:'وصيف ك vs وصيف ل', timeET:'7:00 PM', dateEG:'الخميس 2 يوليو' },
+      { id:'r32m13', label:'صدارة ب vs أفضل ثالث', timeET:'11:00 PM', dateEG:'الخميس 2 يوليو' },
+      { id:'r32m14', label:'وصيف د vs وصيف ز', timeET:'2:00 PM', dateEG:'الجمعة 3 يوليو' },
+      { id:'r32m15', label:'صدارة ي vs وصيف ح', timeET:'6:00 PM', dateEG:'الجمعة 3 يوليو' },
+      { id:'r32m16', label:'صدارة ك vs أفضل ثالث', timeET:'9:30 PM', dateEG:'الجمعة 3 يوليو' },
+    ]
+  },
+  r16: {
+    title: 'دور الـ 16',
+    subtitle: '4 - 7 يوليو',
+    matches: [
+      { id:'r16m1', label:'فائز م73 vs فائز م75', timeET:'1:00 PM', dateEG:'السبت 4 يوليو' },
+      { id:'r16m2', label:'فائز م74 vs فائز م77', timeET:'5:00 PM', dateEG:'السبت 4 يوليو' },
+      { id:'r16m3', label:'فائز م76 vs فائز م78', timeET:'4:00 PM', dateEG:'الأحد 5 يوليو' },
+      { id:'r16m4', label:'فائز م79 vs فائز م80', timeET:'8:00 PM', dateEG:'الأحد 5 يوليو' },
+      { id:'r16m5', label:'فائز م83 vs فائز م84', timeET:'3:00 PM', dateEG:'الإثنين 6 يوليو' },
+      { id:'r16m6', label:'فائز م81 vs فائز م82', timeET:'8:00 PM', dateEG:'الإثنين 6 يوليو' },
+      { id:'r16m7', label:'فائز م86 vs فائز م88', timeET:'12:00 PM', dateEG:'الثلاثاء 7 يوليو' },
+      { id:'r16m8', label:'فائز م85 vs فائز م87', timeET:'4:00 PM', dateEG:'الثلاثاء 7 يوليو' },
+    ]
+  },
+  qf: {
+    title: 'ربع النهائي',
+    subtitle: '9 - 11 يوليو',
+    matches: [
+      { id:'qfm1', label:'فائز م89 vs فائز م90', timeET:'4:00 PM', dateEG:'الخميس 9 يوليو' },
+      { id:'qfm2', label:'فائز م93 vs فائز م94', timeET:'3:00 PM', dateEG:'الجمعة 10 يوليو' },
+      { id:'qfm3', label:'فائز م91 vs فائز م92', timeET:'5:00 PM', dateEG:'السبت 11 يوليو' },
+      { id:'qfm4', label:'فائز م95 vs فائز م96', timeET:'9:00 PM', dateEG:'السبت 11 يوليو' },
+    ]
+  },
+  sf: {
+    title: 'نصف النهائي',
+    subtitle: '14 - 15 يوليو',
+    matches: [
+      { id:'sfm1', label:'فائز م97 vs فائز م98', timeET:'3:00 PM', dateEG:'الثلاثاء 14 يوليو' },
+      { id:'sfm2', label:'فائز م99 vs فائز م100', timeET:'3:00 PM', dateEG:'الأربعاء 15 يوليو' },
+    ]
+  },
+  final: {
+    title: '🏆 النهائي',
+    subtitle: 'الأحد 19 يوليو - ملعب ميتلايف، نيوجيرسي',
+    matches: [
+      { id:'finalm1', label:'فائز نصف 1 vs فائز نصف 2', timeET:'3:00 PM', dateEG:'الأحد 19 يوليو' },
+    ]
+  }
+};
+
+let scores = JSON.parse(localStorage.getItem('wc2026_scores') || '{}');
+
+function getFlag(team) { return FLAGS[team] || '🏳️'; }
+
+function renderMatches() {
+  const container = document.getElementById('matches-container');
+  container.innerHTML = '';
+
+  DAYS.forEach(day => {
+    const section = document.createElement('div');
+    section.className = 'day-section';
+
+    const header = document.createElement('div');
+    header.className = 'day-header';
+    header.innerHTML = `<h2>📅 ${day.day}</h2><span class="day-date">${day.completed ? '✅ مكتملة' : ''}</span>`;
+    section.appendChild(header);
+
+    day.matches.forEach(m => {
+      const saved = scores[m.id] || {};
+      const h = m.result ? m.result[0] : (saved.h !== undefined ? saved.h : '');
+      const a = m.result ? m.result[1] : (saved.a !== undefined ? saved.a : '');
+      const egyptTime = etToEgypt(m.timeET);
+
+      let winClass = '';
+      if (h !== '' && a !== '') {
+        const hn = parseInt(h), an = parseInt(a);
+        if (hn > an) winClass = 'winner-home';
+        else if (an > hn) winClass = 'winner-away';
+        else winClass = 'draw';
+      }
+
+      const card = document.createElement('div');
+      card.className = `match-card ${(h !== '' || a !== '') ? 'completed' : ''} ${winClass}`;
+      const groupColor = GROUP_COLORS[m.group] || '#888';
+
+      card.innerHTML = `
+        <span class="group-badge" style="background:${groupColor}22;color:${groupColor};border:1px solid ${groupColor}44">المجموعة ${m.group}</span>
+        <div class="team home">
+          <span class="team-flag">${getFlag(m.home)}</span>
+          <span class="team-name">${m.home}</span>
+        </div>
+        <div class="score-box">
+          <div class="score-display">
+            <input class="score-input" type="number" min="0" max="20" value="${h}"
+              id="h_${m.id}" ${m.result ? 'readonly' : ''}
+              onchange="updateScore('${m.id}')" oninput="updateScore('${m.id}')">
+            <span class="score-sep">-</span>
+            <input class="score-input" type="number" min="0" max="20" value="${a}"
+              id="a_${m.id}" ${m.result ? 'readonly' : ''}
+              onchange="updateScore('${m.id}')" oninput="updateScore('${m.id}')">
+          </div>
+          <div class="match-time">⏰ ${egyptTime} بتوقيت مصر</div>
+          <div class="match-venue">📍 ${m.venue}</div>
+        </div>
+        <div class="team away">
+          <span class="team-flag">${getFlag(m.away)}</span>
+          <span class="team-name">${m.away}</span>
+        </div>
+      `;
+      section.appendChild(card);
+    });
+
+    container.appendChild(section);
+  });
+
+  updateStats();
+}
+
+function updateScore(matchId) {
+  const h = document.getElementById('h_' + matchId)?.value;
+  const a = document.getElementById('a_' + matchId)?.value;
+  if (h !== '' && a !== '') {
+    scores[matchId] = { h: parseInt(h), a: parseInt(a) };
+  }
+  // Update card class
+  const card = document.getElementById('h_' + matchId)?.closest('.match-card');
+  if (card) {
+    card.classList.remove('winner-home', 'winner-away', 'draw', 'completed');
+    const hn = parseInt(h), an = parseInt(a);
+    if (!isNaN(hn) && !isNaN(an)) {
+      card.classList.add('completed');
+      if (hn > an) card.classList.add('winner-home');
+      else if (an > hn) card.classList.add('winner-away');
+      else card.classList.add('draw');
+    }
+  }
+  updateStats();
+}
+
+function saveAllScores() {
+  // Collect all inputs
+  DAYS.forEach(day => {
+    day.matches.forEach(m => {
+      if (m.result) return;
+      const hEl = document.getElementById('h_' + m.id);
+      const aEl = document.getElementById('a_' + m.id);
+      if (hEl && aEl && hEl.value !== '' && aEl.value !== '') {
+        scores[m.id] = { h: parseInt(hEl.value), a: parseInt(aEl.value) };
+      }
+    });
+  });
+  localStorage.setItem('wc2026_scores', JSON.stringify(scores));
+  updateStats();
+  showToast();
+}
+
+function updateStats() {
+  let played = 0, goals = 0;
+  DAYS.forEach(day => {
+    day.matches.forEach(m => {
+      const s = m.result ? { h: m.result[0], a: m.result[1] } : scores[m.id];
+      if (s && s.h !== undefined && s.a !== undefined) {
+        played++;
+        goals += parseInt(s.h) + parseInt(s.a);
+      }
+    });
+  });
+  document.getElementById('played-count').textContent = played;
+  document.getElementById('goals-count').textContent = goals;
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function renderGroupsView() {
+  const grid = document.getElementById('groups-grid');
+  grid.innerHTML = '';
+  Object.entries(GROUPS).forEach(([g, teams]) => {
+    const color = GROUP_COLORS[g];
+    const card = document.createElement('div');
+    card.className = 'group-card';
+    card.innerHTML = `<div class="group-title" style="background:${color}22;color:${color}">المجموعة ${g}</div>`;
+    teams.forEach(t => {
+      const row = document.createElement('div');
+      row.className = 'group-team';
+      row.innerHTML = `<span>${getFlag(t)}</span><span>${t}</span><span>${FLAGS[t] ? '' : ''}</span>`;
+      card.appendChild(row);
+    });
+    grid.appendChild(card);
+  });
+}
+
+function renderKOTab(tabId, roundKey) {
+  const round = KO_ROUNDS[roundKey];
+  const tab = document.getElementById('tab-' + tabId);
+  tab.innerHTML = `
+    <div style="padding:12px 0;">
+      <h2 style="color:var(--accent);font-size:1.1rem;margin-bottom:4px;">${round.title}</h2>
+      <p style="color:var(--muted);font-size:0.8rem;margin-bottom:16px;">${round.subtitle}</p>
+      ${round.matches.map(m => `
+        <div class="ko-card">
+          <div>
+            <div style="font-size:0.82rem;font-weight:700;margin-bottom:4px;">${m.dateEG}</div>
+            <div class="ko-match">${m.label}</div>
+          </div>
+          <div class="ko-time">⏰ ${etToEgypt(m.timeET)}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function showTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+
+  const tabs = ['group','groups-view','r32','r16','qf','sf','final'];
+  tabs.forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    if (el) el.classList.add('hidden');
+  });
+
+  const el = document.getElementById('tab-' + tab);
+  if (el) el.classList.remove('hidden');
+}
+
+// Init
+renderMatches();
+renderGroupsView();
+renderKOTab('r32', 'r32');
+renderKOTab('r16', 'r16');
+renderKOTab('qf', 'qf');
+renderKOTab('sf', 'sf');
+renderKOTab('final', 'final');
+</script>
+</body>
+</html>
